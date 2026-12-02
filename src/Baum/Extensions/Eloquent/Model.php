@@ -6,6 +6,7 @@ use Baum\Extensions\Query\Builder as QueryBuilder;
 use Illuminate\Database\Eloquent\Model as BaseModel;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 abstract class Model extends BaseModel
 {
@@ -128,6 +129,6 @@ abstract class Model extends BaseModel
    */
   public static function softDeletesEnabled()
   {
-      return with(new static())->areSoftDeletesEnabled();
+      return in_array(SoftDeletes::class, class_uses_recursive(static::class), true);
   }
 }
